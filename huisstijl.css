@@ -484,3 +484,16 @@ footer p{color:var(--dim)}
 /* agenda in een venster (gouden kaart Gratis online gesprek) */
 .gs-pop-doos{max-width:760px}
 .gs-pop-doos .dt-cal{min-height:680px}
+
+/* ─── Weggevers: vier op een rij; een rij met minder kaarten staat in het midden (28 nov 2026) ──
+   Geldt voor alle rasters met weggevers (overzicht en "Ook gratis"). Vervangt de regels per aantal hierboven. */
+.wg-grid{display:flex !important;flex-wrap:wrap;justify-content:center;align-items:stretch;--wg-gap:1.25rem;column-gap:var(--wg-gap);row-gap:2.6rem}
+.wg-grid > .wg-card{flex:0 0 calc((100% - 3 * var(--wg-gap)) / 4) !important;width:auto !important;max-width:none !important;min-width:0;height:auto !important;grid-column:auto !important;justify-self:auto !important}
+@media(max-width:1099px){.wg-grid > .wg-card{flex-basis:calc((100% - 2 * var(--wg-gap)) / 3) !important}}
+@media(max-width:699px){.wg-grid{--wg-gap:.8rem}.wg-grid > .wg-card{flex-basis:calc((100% - var(--wg-gap)) / 2) !important}}
+@media(max-width:400px){.wg-grid > .wg-card{flex-basis:100% !important}}
+
+/* ─── Werkboek of werkblad: een label boven de titel; het werkboek in goud (28 nov 2026) ── */
+.wg-soort{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);margin:0 0 .5rem}
+.wg-soort.boek{color:var(--gold)}
+.wg-card.is-boek{border-color:rgba(201,168,76,.5);box-shadow:0 0 0 1px rgba(201,168,76,.12),0 18px 44px rgba(201,168,76,.10)}
